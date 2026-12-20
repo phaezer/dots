@@ -1,0 +1,12 @@
+// DOCS: https://opencode.ai/docs/config/
+{
+  "$schema": "https://opencode.ai/config.json",
+  // TODO: add custom theme
+  "theme": "tokyonight",
+  "model": "anthropic/claude-sonnet-4-20250514",
+  "small_model": "anthropic/claude-3-5-haiku-20241022",
+  "autoupdate": true,
+  "mcp": {
+    "deja": {"type":"local","command":["/opt/homebrew/bin/deja","mcp"]}
+  }
+}
