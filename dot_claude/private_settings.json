@@ -1,0 +1,185 @@
+{
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "0"
+  },
+  "includeCoAuthoredBy": true,
+  "permissions": {
+    "deny": [
+      "Read(./secrets/**)",
+      "Read(./vault_key)",
+      "Read(./vaultkey)",
+      "Read(./build)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(curl:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.local/bin/graphify hook-guard search",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.local/bin/graphify hook-guard read",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|Task|Agent|ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.config/deja/bin/deja-hook hook-tool",
+            "statusMessage": "Checking what this touches…"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.config/deja/bin/deja-hook hook-context",
+            "statusMessage": "Recalling past sessions…"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.config/deja/bin/deja-hook hook-tool-after",
+            "statusMessage": "Checking what fixed this before…"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.config/deja/bin/deja-hook hook-tool-after",
+            "statusMessage": "Checking what fixed this before…"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.config/deja/bin/deja-hook hook-precompact",
+            "statusMessage": "Saving this session to memory…"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.config/deja/bin/deja-hook hook-session-end",
+            "statusMessage": "Marking this session as ended…"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/eric/.config/deja/bin/deja-hook hook-prompt",
+            "statusMessage": "Searching past sessions…"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "pr-review-toolkit@claude-code-plugins": true,
+    "commit-commands@claude-code-plugins": true,
+    "feature-dev@claude-code-plugins": true,
+    "mcp@claude-mkt": true,
+    "k8s@claude-mkt": true,
+    "ansible@claude-mkt": true,
+    "networking@claude-mkt": true,
+    "agent-sdk-dev@claude-code-plugins": true,
+    "security-guidance@claude-code-plugins": true,
+    "claude-mem@thedotmack": true,
+    "superpowers@superpowers-marketplace": true,
+    "deja-vu@deja-vu": true,
+    "i-have-adhd@i-have-adhd": true,
+    "lua-lsp@claude-plugins-official": true,
+    "ecc@ecc": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "deja-vu": {
+      "source": {
+        "source": "github",
+        "repo": "vshulcz/deja-vu"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "ecc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/affaan-m/ECC.git"
+      }
+    }
+  },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "medium",
+  "theme": "dark-ansi",
+  "cleaupPeriodDays": 60,
+  "pluginConfigs": {
+    "ecc@ecc": {
+      "options": {
+        "hooks_enabled": true,
+        "hook_profile": "minimal"
+      }
+    }
+  }
+}
