@@ -1,0 +1,32 @@
+[
+  {
+    "plugin_id": "herdr-themes",
+    "name": "herdr-themes",
+    "version": "1.0.0",
+    "min_herdr_version": "0.9.0",
+    "description": "Popular colour themes for herdr desktop: Gruvbox, VS Code, Monokai, Catppuccin, Tokyo Night, Dracula, Nord and Solarized.",
+    "manifest_path": "/Users/eric/.config/herdr/plugins/github-installations/herdr-themes-c519fe9a6608/38623-0/checkout/herdr-plugin.toml",
+    "plugin_root": "/Users/eric/.config/herdr/plugins/github-installations/herdr-themes-c519fe9a6608/38623-0/checkout",
+    "enabled": true,
+    "platforms": [
+      "macos",
+      "linux"
+    ],
+    "build": [
+      {
+        "command": [
+          "/bin/sh",
+          "install.sh"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "MattJColes",
+      "repo": "herdr-themes",
+      "resolved_commit": "9e4ed0b941e79c21976ba057940678f2d42ab810",
+      "managed_path": "/Users/eric/.config/herdr/plugins/github-installations/herdr-themes-c519fe9a6608/38623-0/checkout",
+      "installed_unix_ms": 1798312543417
+    }
+  }
+]
