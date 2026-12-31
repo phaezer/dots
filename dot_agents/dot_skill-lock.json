@@ -19,11 +19,7 @@
     "warp",
     "zed",
     "zencoder",
-    "claude-code",
-    "junie",
-    "mistral-vibe",
-    "windsurf",
-    "qwen-code"
+    "claude-code"
   ],
   "skills": {
     "100x": {
@@ -222,14 +218,14 @@
       "updatedAt": "2026-12-20T21:52:15.860Z"
     },
     "drawio-skill": {
-      "commit": "bb6b351ea78e1ec8d97590050b3cd31cf2718df4",
+      "commit": "a0f91f2bf809014d8fa6981454a268f857fdaf3c",
       "installedAt": "2026-12-20T22:27:02.757Z",
-      "skillFolderHash": "2aa50433918f2201ea1ab204d363a5571b5cff8f",
+      "skillFolderHash": "f47b7f829b53224c2cefe121bdcf628488777de2",
       "skillPath": "skills/drawio-skill/SKILL.md",
       "source": "Agents365-ai/drawio-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Agents365-ai/drawio-skill.git",
-      "updatedAt": "2026-12-20T22:27:02.757Z"
+      "updatedAt": "2026-12-31T16:25:30.769Z"
     },
     "ea": {
       "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
