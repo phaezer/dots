@@ -1,0 +1,10 @@
+{
+  "context_servers": {
+    "excalidraw": {
+      "source": "custom",
+      "type": "http",
+      "url": "https://mcp.excalidraw.com/mcp",
+      "headers": {}
+    }
+  }
+}
