@@ -2,6 +2,12 @@
   "mcpServers": {
     "excalidraw": {
       "url": "https://mcp.excalidraw.com/mcp"
+    },
+    "bindings": {
+      "url": "https://bindings.mcp.cloudflare.com/mcp"
+    },
+    "githubcopilot": {
+      "url": "https://api.githubcopilot.com/mcp/"
     }
   }
 }

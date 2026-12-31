@@ -76,6 +76,14 @@
 		"excalidraw": {
 			"type": "http",
 			"url": "https://mcp.excalidraw.com/mcp"
+		},
+		"bindings": {
+			"type": "http",
+			"url": "https://bindings.mcp.cloudflare.com/mcp"
+		},
+		"githubcopilot": {
+			"type": "http",
+			"url": "https://api.githubcopilot.com/mcp/"
 		}
 	},
 	"inputs": [
